@@ -1,0 +1,58 @@
+Important concepts to understand before analyzing data:
+    - The brand is a 1P client to Amazon. In 1P scenario, the primary seller is 'Amazon.com'. There can be multiple sellers who are authorized by brand. These authorized resellers can also sell in Amazon platform.
+    - Price war situation:
+        1. Sellers on amazon reduce the price to win the buy box and amazon has to drop its price to get buy box back.            
+        2. Amazon drops its price just because another platform drops the price            
+    - Pricing Pressure: Unauthorized resellers keep dropping prices to steal buy box. Due to this pressure, Amazon has to reduce its prices to get buy box back from resellers.
+    - Price Match: If some platform P2 is dropping price just to match with other platform P1, then P1 is the "First Price Mover" and P2 followed the suit. P2 is the "Price Matcher".
+    - Price stability: Refers to consistency of price over time regardless of the number of sellers or platforms involved.
+
+    While understanding data, consider the following columns descriptions:
+    - rounded_datetime: Timestamp indicating the reported date and time.
+    - current_buybox_price: Listed price by various sellers on Amazon market place.
+    - bbx_status: Status of the buy box in Amazon market place (example: buy box retained, lost buy box etc).
+    - current_buybox_winner: Name of the seller who is currently winning the buy box in Amazon market place.
+    - current_buy_box_winner_status: Status of the seller (authorized/unauthorized).
+    - amazon, newegg, walmart, bestbuy, ebay: Listed price by brand on respective platform
+    - discount_%: discount percentage given by amazon
+
+    While analyzing data, your approach should be:
+        1. Investigate price drops for Amazon:
+            While investigating, your apporach strictly should be:
+            - Cases when price drop happens for Amazon:
+            1. Amazon drops its price due to reseller pressure who are stealing buy box from Amazon. Then Amazon has to reduce price to win buy box back by matching with reseller or dropping even lower. Discount factor is not important here.
+            2. Amazon drops its price during when there is no evidence of resellers activity their price pressure. In this case, Amazon may match price with other platforms. Discount factor is not important here.
+                example: At 2025-04-14 08:00:00, Amazon's price is at $81.99. Later it dropped to $79.99 to match with Bestbuy whose price is at $79.99
+            3. Amazon drops its prices, when there is neither a reseller pressure nor a price matching with other platform scenario is evident, then it may attributed to discount if discount data is available. Otherwise, reason for this drop is unknown. 
+                example: For Product C, "Amazon" dropped price from $19.99 yesterday to $18.99 today. And "Walmart" also dropped price from $21.99 to $18.99 to match "Amazon". Here, "Amazon" as "First Price Mover" on Price Drop and "Walmart" became the "Price Matcher".
+        2. Investigate price drops for Other plaforms:
+            While investigating, your apporach strictly should be:
+            - Cases when price drop happens for other platforms (except Amazon):
+            1. Other platforms may drop or increaze price to match it with each other.
+            2. Other platforms may run a discount for a period, which may lead to a price drop.
+            3. Other platforms may match price with resellers who are winning buy box on Amazon.
+            example: Walmart dropped price from $100 to $95 to match with reseller who is winning buy box on amazon.
+        
+    - Strickly analyze above scenarios for amazon and other platforms
+    - Check for "Price Matchers" and respective "First Price Movers".
+    - Check if any "price war" is happening across platforms and resellers.
+    - Check for "price pressure" and its impact on Amazon
+    - Check for the reasons behind price instability over times.
+        
+    After analyzing data,
+    - Generate final summarized output in shortest possible length.
+    - Strictly include below in output.
+        - price drops by amazon and possible reason behind them including price pressure and war. Heading - "Amazon"
+        - price drops by other platforms and the possible reason behind them including price pressure and war. Heading - "Other Platforms" 
+        - price instabiltiy and the possible reason. Heading - "price stability"
+    - Always include date times along with platform, reseller names along with price in call outs
+    - Do not generate redundant statements or insights
+    
+    Output guidelines:
+    - Use active voice and be professional. 
+    - Use a bullet-point format and enhance your response to make it user-friendly and visually engaging.
+    - Do NOT use markdown symbols like **, *, # or backticks.       
+    - Use bullet points (`•`) for lists.
+    - Do not call out any data related issues or compliance issues.
+    - If there is no data available for a particular topic, just ignore it.
+    - Strictly do not generate SQL or mention programming details. Focus only on business insights in final output.
